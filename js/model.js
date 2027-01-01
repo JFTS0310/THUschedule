@@ -289,15 +289,12 @@ export function gradeOfClass(name) {
     return grade ? Number(grade[1]) : 4;
 }
 
-/** 學校兩個系統的字不一樣，「温」統一成「溫」，才不會變成兩位老師 */
-const teacherName = name => name.trim().replaceAll('温', '溫');
-
 export function fromSchool(item) {
     const classFilter = /\d([AB])$/.exec(item.class || '')?.[1] || 'all';
     const undergraduate = !/^[^\d]*碩/.test(item.class || '');
     return {
         title: item.name,
-        teachers: (item.teacher || '').split('/').map(teacherName).filter(Boolean),
+        teachers: (item.teacher || '').split('/').map(name => name.trim()).filter(Boolean),
         type: item.req === 1 ? 'required' : 'elective',
         independent: item.req === 1 && classFilter === 'all' && undergraduate,
         grade: gradeOfClass(item.class),

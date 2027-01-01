@@ -162,13 +162,6 @@ await test('和學校課表比對、套用後就沒有差異', () => {
     same(courses.some(course => course.name.includes('AG204')), false, '不能改到原本的資料');
 });
 
-await test('學校的「温」當成「溫」，同一位老師不會重複新增', () => {
-    const item = fromSchool({ id: '5751', name: '通信技術', req: 3, time: '五/3,4,B', teacher: '温志宏', dept: '360', class: '電機系4,碩1,2' });
-    same([item.teachers, item.grade], [['溫志宏'], 4]);
-    const course = make('W', { name: '通信技術 (選)', teacher: '溫志宏', periods: 3 });
-    same(compareSchool([course], { '5-4-3': ['W'], '5-4-4': ['W'], '5-4-N': ['W'] }, 1, [item]).changes[0].kind, 'same');
-});
-
 await test('時間段數變了會重建，屬性保留', () => {
     const course = make('Q', { name: '測試課 (必)', courseType: 'required', isIndependent: true, periods: 3, allowedGrades: [2], classFilter: 'A', idFilter: 'odd' });
     const item = { ...fromSchool({ id: '1', name: '測試課', req: 1, time: '一/1,二/3,4[H1]', teacher: '甲', class: '電機系2A' }) };

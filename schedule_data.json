@@ -1520,7 +1520,8 @@
         "王慶萍": "#8e56d2",
         "林宗欣": "#ffffff",
         "林儒政": "#D1C4E9",
-        "黃國勝": "#B2DFDB"
+        "黃國勝": "#B2DFDB",
+        "温志宏": "#ff0000"
     },
     "teacherTextColors_global": {
         "田青禾": "black",
@@ -1549,7 +1550,8 @@
         "林佳威": "black",
         "許銘權": "black",
         "王慶萍": "black",
-        "林宗欣": "black"
+        "林宗欣": "black",
+        "温志宏": "white"
     },
     "teacherEvents_114": [],
     "schedule_115": {
@@ -4386,7 +4388,7 @@
             "id": "1798807912402_41",
             "isSplit": false,
             "name": "數位通信技術與應用 (選) [HT221]",
-            "teacher": "溫志宏",
+            "teacher": "温志宏",
             "periods": 3
         }
     ],
@@ -4408,6 +4410,6 @@
             "教授2"
         ]
     },
-    "timestamp": 1798807912,
-    "last_updated_datetime": "2027-01-01 20:51:52"
+    "timestamp": 1798808106,
+    "last_updated_datetime": "2027-01-01 20:55:06"
 }
